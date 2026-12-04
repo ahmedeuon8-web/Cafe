@@ -13,18 +13,19 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;font-size:17px}
 body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--pri);color:var(--priInk)}
-header h1{margin:0;font-size:1.25rem;font-weight:800;white-space:nowrap}
-nav{display:flex;gap:6px;overflow-x:auto;flex:1}
-nav button,.out{border:0;background:transparent;color:inherit;font:inherit;font-weight:500;padding:10px 16px;border-radius:10px;opacity:.8;white-space:nowrap}
-nav button.on{background:rgba(255,255,255,.2);opacity:1;font-weight:800}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 18px;background:var(--pri);color:var(--priInk)}
+header h1{margin:0;font-size:1.25rem;font-weight:800;white-space:nowrap;flex:1}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:1;min-width:0}
+nav button,.out{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;padding:10px 8px;border-radius:10px;opacity:.88;white-space:normal;min-width:0;text-align:center}
+nav button.on{background:rgba(255,255,255,.22);opacity:1;font-weight:800;box-shadow:inset 0 -3px 0 var(--acc)}
+
 #net{display:none;background:var(--acc);color:#222;border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:700;white-space:nowrap}
 main{padding:16px 18px;max-width:1280px;margin:auto}
 button{font:inherit;cursor:pointer}
 input,select{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-width:0}
 input:focus,select:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .cash{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
-.chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.chips.sm .chip{padding:7px 16px;font-size:.92rem}
+.chips{display:flex;gap:8px;margin-bottom:12px}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 22px;border-radius:99px;font-weight:700}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -54,7 +55,18 @@ h2{margin:0 0 10px;font-size:1.1rem}
 .login{max-width:400px;margin:8vh auto}
 .login .row input{width:100%;flex:1 1 100%}
 .msg{color:var(--bad);min-height:1.4em;margin:8px 0 0}
-@media (max-width:860px){.cash,.two{grid-template-columns:1fr}aside{position:static}}
+@media (max-width:860px){
+  .cash,.two{grid-template-columns:1fr}
+  aside{position:static}
+  header{gap:8px;padding:10px 12px}
+  header h1{flex:1 1 auto}
+  nav{order:3;flex:0 0 100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  nav button{padding:10px 5px;font-size:.95rem;line-height:1.2}
+}
+@media (max-width:380px){
+  nav{gap:4px}
+  nav button{padding:9px 3px;font-size:.88rem}
+}
 </style>
 </head>
 <body>
@@ -90,10 +102,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
 const newest=(a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt;
 const hhmm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
-const CATS=['مشروبات','حلويات','محلات'];
+const CATS=['مشروبات','حلويات'];
 const TABS={cash:'الكاشير',prod:'المنتجات',shops:'آجل المحلات',exp:'المصروفات',acc:'الحسابات',users:'المستخدمون'};
 
-let me=null,tab='cash',cat='مشروبات',cart={},shop='',sub='',accDate=today(),noOwner=false,loginMsg='',settingUp=false,unsubs=[];
+let me=null,tab='cash',cat='مشروبات',cart={},shop='',accDate=today(),noOwner=false,loginMsg='',settingUp=false,unsubs=[];
 let S={products:[],invoices:[],expenses:[],ledger:[],users:[]};
 const put=(c,o)=>fs.collection(c).doc(o.id).set(o).catch(e=>alert('تعذر الحفظ: '+e.code));
 const del=(c,id)=>fs.collection(c).doc(id).delete().catch(e=>alert('تعذر الحذف: '+e.code));
@@ -159,14 +171,11 @@ addEventListener('online',net);addEventListener('offline',net);net();
 
 /* ===== الكاشير ===== */
 function vCash(){
-  const subs=[...new Set(S.products.filter(p=>p.cat===cat&&p.sub).map(p=>p.sub))];
-  if(sub&&!subs.includes(sub))sub='';
-  const ps=S.products.filter(p=>p.cat===cat&&(!sub||p.sub===sub));
+  const ps=S.products.filter(p=>p.cat===cat);
   const items=Object.entries(cart).map(([id,q])=>({p:S.products.find(x=>x.id===id),q})).filter(x=>x.p);
   const total=sum(items,x=>x.p.price*x.q);
   return `<div class="cash"><section>
-  <div class="chips">${CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';sub='';R()">${c}</button>`).join('')}</div>
-  ${subs.length?`<div class="chips sm">${['',...subs].map(x=>`<button class="chip ${x===sub?'on':''}" onclick="sub='${x}';R()">${x||'الكل'}</button>`).join('')}</div>`:''}
+  <div class="chips">${CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';R()">${c}</button>`).join('')}</div>
   <div class="grid">${ps.map(p=>`<button class="tile" onclick="add('${p.id}')"><b>${esc(p.name)}</b><span>${fmt(p.price)} ج</span></button>`).join('')||'<p class="empty">لا توجد منتجات في هذا القسم.</p>'}</div>
   </section><aside><h2>الفاتورة الحالية</h2>
   ${items.map(x=>`<div class="line"><div class="n">${esc(x.p.name)}<small>${fmt(x.p.price)} × ${x.q} = ${fmt(x.p.price*x.q)}</small></div>
@@ -193,10 +202,10 @@ function saveInv(){
 function vProd(){
   return `<div class="two"><div class="box"><h2>إضافة منتج</h2>
   <div class="row"><input id="pn" placeholder="اسم المنتج"><input id="pp" type="number" inputmode="decimal" placeholder="السعر"></div>
-  <div class="row"><input id="psub" placeholder="القسم الفرعي (اختياري)"><select id="pc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn" onclick="addProd()">إضافة</button></div></div>
-  <div class="box"><h2>المنتجات الحالية</h2>${S.products.map(p=>`<div class="line"><div class="n">${esc(p.name)}<small>${p.cat}${p.sub?' · '+esc(p.sub):''}</small></div><b>${fmt(p.price)} ج</b><button class="btn del" onclick="delProd('${p.id}')">حذف</button></div>`).join('')||'<p class="empty">لا توجد منتجات بعد.</p>'}</div></div>`;
+  <div class="row"><select id="pc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn" onclick="addProd()">إضافة</button></div></div>
+  <div class="box"><h2>المنتجات الحالية</h2>${S.products.map(p=>`<div class="line"><div class="n">${esc(p.name)}<small>${p.cat}</small></div><b>${fmt(p.price)} ج</b><button class="btn del" onclick="delProd('${p.id}')">حذف</button></div>`).join('')||'<p class="empty">لا توجد منتجات بعد.</p>'}</div></div>`;
 }
-function addProd(){const n=val('pn'),p=parseFloat(val('pp'));if(!n||!(p>=0))return;put('products',{id:uid(),name:n,price:p,cat:val('pc'),sub:val('psub')});$('#pn').value='';$('#pp').value=''}
+function addProd(){const n=val('pn'),p=parseFloat(val('pp'));if(!n||!(p>=0))return;put('products',{id:uid(),name:n,price:p,cat:val('pc')});$('#pn').value='';$('#pp').value=''}
 function delProd(id){if(confirm('حذف المنتج؟')){delete cart[id];del('products',id)}}
 
 /* ===== آجل المحلات ===== */
