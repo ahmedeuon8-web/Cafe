@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer}
 input,select{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-width:0}
 input:focus,select:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .cash{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
-.chips{display:flex;gap:8px;margin-bottom:12px}
+.chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.chips.sm .chip{padding:7px 16px;font-size:.92rem}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 22px;border-radius:99px;font-weight:700}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -90,10 +90,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
 const newest=(a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt;
 const hhmm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
-const CATS=['مشروبات','حلويات'];
+const CATS=['مشروبات','حلويات','محلات'];
 const TABS={cash:'الكاشير',prod:'المنتجات',shops:'آجل المحلات',exp:'المصروفات',acc:'الحسابات',users:'المستخدمون'};
 
-let me=null,tab='cash',cat='مشروبات',cart={},shop='',accDate=today(),noOwner=false,loginMsg='',settingUp=false,unsubs=[];
+let me=null,tab='cash',cat='مشروبات',cart={},shop='',sub='',accDate=today(),noOwner=false,loginMsg='',settingUp=false,unsubs=[];
 let S={products:[],invoices:[],expenses:[],ledger:[],users:[]};
 const put=(c,o)=>fs.collection(c).doc(o.id).set(o).catch(e=>alert('تعذر الحفظ: '+e.code));
 const del=(c,id)=>fs.collection(c).doc(id).delete().catch(e=>alert('تعذر الحذف: '+e.code));
@@ -159,11 +159,14 @@ addEventListener('online',net);addEventListener('offline',net);net();
 
 /* ===== الكاشير ===== */
 function vCash(){
-  const ps=S.products.filter(p=>p.cat===cat);
+  const subs=[...new Set(S.products.filter(p=>p.cat===cat&&p.sub).map(p=>p.sub))];
+  if(sub&&!subs.includes(sub))sub='';
+  const ps=S.products.filter(p=>p.cat===cat&&(!sub||p.sub===sub));
   const items=Object.entries(cart).map(([id,q])=>({p:S.products.find(x=>x.id===id),q})).filter(x=>x.p);
   const total=sum(items,x=>x.p.price*x.q);
   return `<div class="cash"><section>
-  <div class="chips">${CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';R()">${c}</button>`).join('')}</div>
+  <div class="chips">${CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';sub='';R()">${c}</button>`).join('')}</div>
+  ${subs.length?`<div class="chips sm">${['',...subs].map(x=>`<button class="chip ${x===sub?'on':''}" onclick="sub='${x}';R()">${x||'الكل'}</button>`).join('')}</div>`:''}
   <div class="grid">${ps.map(p=>`<button class="tile" onclick="add('${p.id}')"><b>${esc(p.name)}</b><span>${fmt(p.price)} ج</span></button>`).join('')||'<p class="empty">لا توجد منتجات في هذا القسم.</p>'}</div>
   </section><aside><h2>الفاتورة الحالية</h2>
   ${items.map(x=>`<div class="line"><div class="n">${esc(x.p.name)}<small>${fmt(x.p.price)} × ${x.q} = ${fmt(x.p.price*x.q)}</small></div>
@@ -190,10 +193,10 @@ function saveInv(){
 function vProd(){
   return `<div class="two"><div class="box"><h2>إضافة منتج</h2>
   <div class="row"><input id="pn" placeholder="اسم المنتج"><input id="pp" type="number" inputmode="decimal" placeholder="السعر"></div>
-  <div class="row"><select id="pc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn" onclick="addProd()">إضافة</button></div></div>
-  <div class="box"><h2>المنتجات الحالية</h2>${S.products.map(p=>`<div class="line"><div class="n">${esc(p.name)}<small>${p.cat}</small></div><b>${fmt(p.price)} ج</b><button class="btn del" onclick="delProd('${p.id}')">حذف</button></div>`).join('')||'<p class="empty">لا توجد منتجات بعد.</p>'}</div></div>`;
+  <div class="row"><input id="psub" placeholder="القسم الفرعي (اختياري)"><select id="pc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn" onclick="addProd()">إضافة</button></div></div>
+  <div class="box"><h2>المنتجات الحالية</h2>${S.products.map(p=>`<div class="line"><div class="n">${esc(p.name)}<small>${p.cat}${p.sub?' · '+esc(p.sub):''}</small></div><b>${fmt(p.price)} ج</b><button class="btn del" onclick="delProd('${p.id}')">حذف</button></div>`).join('')||'<p class="empty">لا توجد منتجات بعد.</p>'}</div></div>`;
 }
-function addProd(){const n=val('pn'),p=parseFloat(val('pp'));if(!n||!(p>=0))return;put('products',{id:uid(),name:n,price:p,cat:val('pc')});$('#pn').value='';$('#pp').value=''}
+function addProd(){const n=val('pn'),p=parseFloat(val('pp'));if(!n||!(p>=0))return;put('products',{id:uid(),name:n,price:p,cat:val('pc'),sub:val('psub')});$('#pn').value='';$('#pp').value=''}
 function delProd(id){if(confirm('حذف المنتج؟')){delete cart[id];del('products',id)}}
 
 /* ===== آجل المحلات ===== */
