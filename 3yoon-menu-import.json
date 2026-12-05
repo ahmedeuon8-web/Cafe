@@ -1,0 +1,604 @@
+{
+ "products": [
+  {
+   "id": "0RRGgBnkofOwxoSB5Ccz",
+   "name": "كيوي فرولة",
+   "price": 50,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "0WWZkRJS3ozGZtV8Tb6H",
+   "name": "كيوي لمون",
+   "price": 45,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "0YbnqFkQxIRNtWoqE4iq",
+   "name": "بلو بيري",
+   "price": 50,
+   "cat": "موهيتو",
+   "active": true
+  },
+  {
+   "id": "1st6fb6OKBG8U5jf1wL7",
+   "name": "قهوة تركي",
+   "price": 20,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "254aKYAcvEA5iwBR5VVY",
+   "name": "سحلب",
+   "price": 40,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "2Ra95RpsgtB9lrY9HZtV",
+   "name": "خوخ",
+   "price": 40,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "35ste1aowZtxOJwkFCKX",
+   "name": "باشن فروت",
+   "price": 55,
+   "cat": "موهيتو",
+   "active": true
+  },
+  {
+   "id": "3KQXilJknbail65CWlcN",
+   "name": "شاي شارع",
+   "price": 5,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "3s4dHmlDbUaxd3Y7xaap",
+   "name": "كاندي ريد فيلفت كبير",
+   "price": 100,
+   "cat": "تشيز كيك",
+   "active": true
+  },
+  {
+   "id": "e9vSKMkBUI6vFy4bCFZq",
+   "name": "كاندي ريد فيلفت صغير",
+   "price": 50,
+   "cat": "تشيز كيك",
+   "active": true
+  },
+  {
+   "id": "4yhCGTETlbQGWkFkGPkW",
+   "name": "ماتشا بوبا",
+   "price": 70,
+   "cat": "ماتشا",
+   "active": true
+  },
+  {
+   "id": "6k1ySw4yu7jsd8lELnFF",
+   "name": "لاتية",
+   "price": 50,
+   "cat": "قهوة",
+   "active": true
+  },
+  {
+   "id": "7wYL0lHiSpd6c8CisuGs",
+   "name": "مياة",
+   "price": 10,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "80FPNfZDT1wNxgDnoQgN",
+   "name": "قهوة شارع",
+   "price": 15,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "8XkkpyhDq2OWk3c9Vkbn",
+   "name": "ميكاتو دبل",
+   "price": 55,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "8Y2jFSIimw6hp1iwPmvT",
+   "name": "فراولة",
+   "price": 50,
+   "cat": "موهيتو",
+   "active": true
+  },
+  {
+   "id": "9Ir4jHm9a1JUdNKc6Lnz",
+   "name": "فرابتشينو",
+   "price": 70,
+   "cat": "فرابيه",
+   "active": true
+  },
+  {
+   "id": "BBWe5WoMnxqWHy13YOH1",
+   "name": "كوفي ميكس",
+   "price": 15,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "BWgXq5AxpMqIjwhmHBUk",
+   "name": "فواكه صغير",
+   "price": 45,
+   "cat": "تشيز كيك",
+   "active": true
+  },
+  {
+   "id": "BxcHl57FpMq57XeuFGwU",
+   "name": "آيس لاتيه",
+   "price": 40,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "Bzw0mLvGhP5coIBiJf0z",
+   "name": "كابتشينو",
+   "price": 60,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "DAdENEOXwEqHycHDevQK",
+   "name": "لمون نعناع بلو",
+   "price": 40,
+   "cat": "سموذي",
+   "active": true
+  },
+  {
+   "id": "DZbc5MclnBYqDj0ogOs7",
+   "name": "خوخ",
+   "price": 50,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "DiAbrPG74WITYLwp6v65",
+   "name": "شيري كولا",
+   "price": 50,
+   "cat": "موهيتو",
+   "active": true
+  },
+  {
+   "id": "DrzO0HxPYFfZmI1XKqgk",
+   "name": "لاتية موكا",
+   "price": 55,
+   "cat": "قهوة",
+   "active": true
+  },
+  {
+   "id": "GrnhGKnWamvFpH2X5gw5",
+   "name": "فرابتشينو أوريو",
+   "price": 75,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "HK7Waafsg7Qx2GUaiDsY",
+   "name": "ميكاتو سنجل",
+   "price": 45,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "J0dYNUUaMDbvJJKxbwKH",
+   "name": "ايس لاتية بلو بيري - كوكونات",
+   "price": 65,
+   "cat": "لاتيه",
+   "active": true
+  },
+  {
+   "id": "JbFntKTPhGyKSLFLrnJn",
+   "name": "لوتس - شوكليت",
+   "price": 65,
+   "cat": "ميلك شيك",
+   "active": true
+  },
+  {
+   "id": "KGjCr82LyGGn4wL1GZlo",
+   "name": "اناناس",
+   "price": 40,
+   "cat": "سموذي",
+   "active": true
+  },
+  {
+   "id": "KL48qGe0dm7GwU5okqhT",
+   "name": "جوز هند خوخ",
+   "price": 45,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "KliYk33R1I1c8OwqKJAP",
+   "name": "فرابتشينو فلفيرز",
+   "price": 65,
+   "cat": "فرابيه",
+   "active": true
+  },
+  {
+   "id": "MkfMEt4ZqvuQ2fyJUQ1X",
+   "name": "اسبانش لاتية",
+   "price": 65,
+   "cat": "قهوة",
+   "active": true
+  },
+  {
+   "id": "NSmgDryaHjXnTPJ88T6J",
+   "name": "يانسون",
+   "price": 10,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "PtjPd5yPtrXCsPpTbnAS",
+   "name": "نوتيلا - لوتس كبير",
+   "price": 80,
+   "cat": "تشيز كيك",
+   "active": true
+  },
+  {
+   "id": "QdaUSORG0IaqWdo6gZ80",
+   "name": "وافل ( نوتيلا ـ لوتس )",
+   "price": 30,
+   "cat": "وافل",
+   "active": true
+  },
+  {
+   "id": "S6LKIh7AUpCx0xBDBAig",
+   "name": "اسبريسو سنجل",
+   "price": 40,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "SeBepFFEw9kOBndS6QuU",
+   "name": "بان كيك كرانشي كبير",
+   "price": 90,
+   "cat": "بان كيك",
+   "active": true
+  },
+  {
+   "id": "U6Ra3joIbokkg8oTI5ll",
+   "name": "هوت شوكليت",
+   "price": 40,
+   "cat": "قهوة",
+   "active": true
+  },
+  {
+   "id": "UYrjiERBESWdteZ3NSL9",
+   "name": "ايس اسبانش لاتية",
+   "price": 70,
+   "cat": "لاتيه",
+   "active": true
+  },
+  {
+   "id": "VefOMrBDPFAln6Qfe8fQ",
+   "name": "فلفيرز فواكه",
+   "price": 70,
+   "cat": "ميلك شيك",
+   "active": true
+  },
+  {
+   "id": "VjMNyc0d2EmnS04L9HrS",
+   "name": "خوخ كيوي",
+   "price": 50,
+   "cat": "سموذي",
+   "active": true
+  },
+  {
+   "id": "VsosureGwLluKY1LK3c6",
+   "name": "بستاشيو صغير",
+   "price": 50,
+   "cat": "تشيز كيك",
+   "active": true
+  },
+  {
+   "id": "WZDq3zJlqiEymllQoFz8",
+   "name": "شاي",
+   "price": 10,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "ZHZAGdLOwP7JaCg3j5Kp",
+   "name": "كابتشينو",
+   "price": 35,
+   "cat": "قهوة",
+   "active": true
+  },
+  {
+   "id": "Zd61Jv5raFNyUyV0oInw",
+   "name": "ايس لاتية كراميل - لوتس",
+   "price": 70,
+   "cat": "لاتيه",
+   "active": true
+  },
+  {
+   "id": "a9ZFeiLHjYV0QnM5NMIi",
+   "name": "بستاشيو كبير",
+   "price": 100,
+   "cat": "تشيز كيك",
+   "active": true
+  },
+  {
+   "id": "aKOx6XRYjGqNMMcQRSsG",
+   "name": "آيس كوفي",
+   "price": 30,
+   "cat": "قهوة",
+   "active": true
+  },
+  {
+   "id": "cILW1HGCrzKeXgkPrT62",
+   "name": "نسكافيه كلاسيك حليب",
+   "price": 35,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "drg7xkKIvtrGZkV7zoEN",
+   "name": "بان كيك صغير ( نوتيلا ـ لوتس )",
+   "price": 35,
+   "cat": "بان كيك",
+   "active": true
+  },
+  {
+   "id": "duZpqKikd9eLL7UdLh10",
+   "name": "شاي حليب",
+   "price": 30,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "efqBzoiZr6R66ZmWIwrL",
+   "name": "كورتادو",
+   "price": 50,
+   "cat": "قهوة",
+   "active": true
+  },
+  {
+   "id": "ftnjC6DrZHWz6QpGa7mR",
+   "name": "بلو بيري",
+   "price": 40,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "fu3zctxpHtoVKKVL2oXr",
+   "name": "قهوة فرنساوي",
+   "price": 25,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "gHz1bTI4ufGXPKZW6cii",
+   "name": "فواكه كبير",
+   "price": 90,
+   "cat": "تشيز كيك",
+   "active": true
+  },
+  {
+   "id": "h3P1mNH2SfV1dYhQfr3F",
+   "name": "ريد بول",
+   "price": 100,
+   "cat": "موهيتو",
+   "active": true
+  },
+  {
+   "id": "hYy0j0kQiuoD7Yinx4vh",
+   "name": "فلات وايت",
+   "price": 55,
+   "cat": "قهوة",
+   "active": true
+  },
+  {
+   "id": "iWU2Lnz3UOwnUr2tK7cx",
+   "name": "كيوي",
+   "price": 55,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "il47gIfNOWVubrUSERK7",
+   "name": "جو",
+   "price": 50,
+   "cat": "موهيتو",
+   "active": true
+  },
+  {
+   "id": "jCC7wKnmdZSkYsJBUi8x",
+   "name": "بلو جوز",
+   "price": 50,
+   "cat": "موهيتو",
+   "active": true
+  },
+  {
+   "id": "jFpvD0qvC6EC4MgISR7B",
+   "name": "وافل كرانشي",
+   "price": 40,
+   "cat": "وافل",
+   "active": true
+  },
+  {
+   "id": "kkrzfv0FLKAI1tpwHN8S",
+   "name": "قهوة فرنساوي فلفيرز",
+   "price": 30,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "l6cPXQgtGkQpCuKul7lq",
+   "name": "فراولة نعناع",
+   "price": 40,
+   "cat": "سموذي",
+   "active": true
+  },
+  {
+   "id": "lAHbxR5HAXfjfi6V7oSY",
+   "name": "ماتشا فلفيرز",
+   "price": 65,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "lLR4tSvSyolA3q80T80h",
+   "name": "لمون نعناع",
+   "price": 35,
+   "cat": "سموذي",
+   "active": true
+  },
+  {
+   "id": "mAgny0TcYYvE6pW1e1NX",
+   "name": "نسكافيه كلاسيك",
+   "price": 15,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "mcVBdGLvr77shbwFWGgI",
+   "name": "نوتيلا - لوتس صغير",
+   "price": 40,
+   "cat": "تشيز كيك",
+   "active": true
+  },
+  {
+   "id": "nK1iT1CqfRr820Mvln5N",
+   "name": "كابتشينو",
+   "price": 35,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "o5mg1dt1ApQPx7z5RJhi",
+   "name": "بان كيك فواكه كبيرة",
+   "price": 80,
+   "cat": "بان كيك",
+   "active": true
+  },
+  {
+   "id": "qKH0TmgojtptxsL8VPmi",
+   "name": "بان كيك كرانشي صغير",
+   "price": 45,
+   "cat": "بان كيك",
+   "active": true
+  },
+  {
+   "id": "qSzUsujN76MIVUWpq5W9",
+   "name": "بان كيك فواكه صغيرة",
+   "price": 40,
+   "cat": "بان كيك",
+   "active": true
+  },
+  {
+   "id": "r15A5qerbKmpB08bLWxV",
+   "name": "فرابتشينو موكا",
+   "price": 75,
+   "cat": "فرابيه",
+   "active": true
+  },
+  {
+   "id": "rDdfFoLwBMyhP6MDnQjp",
+   "name": "ايس لاتية موكا",
+   "price": 70,
+   "cat": "لاتيه",
+   "active": true
+  },
+  {
+   "id": "rssHKfUTrhaENY0ACwpg",
+   "name": "كراميل - اوريو",
+   "price": 75,
+   "cat": "ميلك شيك",
+   "active": true
+  },
+  {
+   "id": "s8jhSkGOtFy7RWlj62xu",
+   "name": "ماتشا",
+   "price": 60,
+   "cat": "ماتشا",
+   "active": true
+  },
+  {
+   "id": "tRIYad7Qlr1LJAGZYpmP",
+   "name": "فرابتشينو بندق - كراميل",
+   "price": 75,
+   "cat": "فرابيه",
+   "active": true
+  },
+  {
+   "id": "w0P7jpr3C6z3exPBRn6U",
+   "name": "ايس لاتية بندق",
+   "price": 65,
+   "cat": "لاتيه",
+   "active": true
+  },
+  {
+   "id": "x5yUqV2gIi2SgUCYYenb",
+   "name": "ايس لاتية فانيليا",
+   "price": 65,
+   "cat": "لاتيه",
+   "active": true
+  },
+  {
+   "id": "xEC54BMJ3E8H5EnL69ls",
+   "name": "اسبريسو دبل",
+   "price": 45,
+   "cat": "إسبريسو",
+   "active": true
+  },
+  {
+   "id": "xmAHlcBxRVEM8gyVg57E",
+   "name": "ماتشا فلفيرز",
+   "price": 65,
+   "cat": "ماتشا",
+   "active": true
+  },
+  {
+   "id": "yFUCFxE6Hb6B5OFjvJBN",
+   "name": "بان كيك كبير (نوتيلا ـ لوتس )",
+   "price": 70,
+   "cat": "بان كيك",
+   "active": true
+  },
+  {
+   "id": "yv7beIBa4cXaFeuZFngU",
+   "name": "بان كيك بستاشيو صغير",
+   "price": 50,
+   "cat": "بان كيك",
+   "active": true
+  },
+  {
+   "id": "zH1O00FGgYqN0yOwNSuF",
+   "name": "صن شاين",
+   "price": 50,
+   "cat": "موهيتو",
+   "active": true
+  },
+  {
+   "id": "zLCLfXhNwI2Rju5JJaZB",
+   "name": "ايس لاتية",
+   "price": 60,
+   "cat": "محلات",
+   "active": true
+  },
+  {
+   "id": "zqOKQeeWvPBXajl6KtDY",
+   "name": "أمبرونو",
+   "price": 40,
+   "cat": "قهوة",
+   "active": true
+  }
+ ],
+ "invoices": [],
+ "expenses": [],
+ "ledger": [],
+ "stockItems": [],
+ "stockMoves": []
+}
