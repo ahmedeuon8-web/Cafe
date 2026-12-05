@@ -404,7 +404,64 @@ async function addCashier(){if(!isOwner())return alert('للمالك فقط');
     $('#ue').value='';$('#up').value='';m.textContent='تمت الإضافة';
   }catch(e){m.textContent='تعذر الإضافة: '+e.code}
 }
-function delUser(id){if(!isOwner())return;if(confirm('إيقاف هذا الكاشير؟'))del('users',id)}
+function delUser(id){if(!isOwner())return;if(confirm('إيقاف هذا الكاشير؟'))del('users',id)}async function importMenuExcel(){
+  if(!isOwner()) return alert('الاستيراد للمدير فقط');
+
+  const file=document.getElementById('menuExcelFile')?.files[0];
+  if(!file) return alert('اختار ملف Excel الأول');
+  if(typeof XLSX==='undefined') return alert('مكتبة Excel لم يتم تحميلها');
+
+  const reader=new FileReader();
+
+  reader.onload=async function(e){
+    try{
+      const wb=XLSX.read(e.target.result,{type:'array'});
+      const sheet=wb.Sheets['المنيو']||wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(sheet,{defval:''});
+
+      if(!rows.length) return alert('الملف فارغ');
+
+      const batch=fs.batch();
+      let count=0;
+
+      rows.forEach(r=>{
+        const cat=String(r['القسم']||'').trim();
+        const name=String(r['اسم المنتج']||'').trim();
+        const size=String(r['الحجم']||'').trim();
+        const price=Number(r['السعر (جنيه)']);
+
+        if(!cat||!name||!Number.isFinite(price)||price<0) return;
+
+        const fullName=size?`${name} - ${size}`:name;
+
+        let h=2166136261;
+        const key=`${cat}|${name}|${size}`;
+        for(let i=0;i<key.length;i++){
+          h^=key.charCodeAt(i);
+          h=Math.imul(h,16777619);
+        }
+
+        const id='menu_'+(h>>>0).toString(36);
+
+        batch.set(fs.collection('products').doc(id),{
+          id,name:fullName,price,cat,active:true
+        },{merge:true});
+
+        count++;
+      });
+
+      if(!count) return alert('لم يتم العثور على أصناف صالحة في الملف');
+
+      await batch.commit();
+      alert(`تم استيراد ${count} صنف بنجاح`);
+    }catch(err){
+      console.error(err);
+      alert('فشل الاستيراد: '+err.message);
+    }
+  };
+
+  reader.readAsArrayBuffer(file);
+}
 
 R();
 </script>
