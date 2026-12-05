@@ -233,7 +233,12 @@ async function saveInv(){
 }
 
 /* ===== المنتجات ===== */
-function vProd(){if(!need('prod'))return '<div class=\"box\">غير مصرح</div>'; 
+function vProd(${isOwner()?`<div class="box" style="margin-bottom:16px">
+<h2>استيراد المنيو من Excel</h2>
+<p>اختار ملف المنيو لإضافة الأصناف والأسعار.</p>
+<input id="menuExcelFile" type="file" accept=".xlsx,.xls">
+<button class="btn" onclick="importMenuExcel()">استيراد المنيو</button>
+</div>`:''}){if(!need('prod'))return '<div class=\"box\">غير مصرح</div>'; 
   const cats=allCats();
   return `<div class="two"><div class="box"><h2>إضافة منتج</h2>
   <div class="row"><input id="pn" placeholder="اسم المنتج"><input id="pp" type="number" inputmode="decimal" placeholder="السعر"></div>
