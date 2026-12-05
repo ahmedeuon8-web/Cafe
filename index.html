@@ -110,7 +110,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
 const newest=(a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt;
 const hhmm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
-const MENU_CATS=['فرابيه','إسبريسو','موهيتو','قهوة','سموذي','ميلك شيك','لاتيه','وافل','ماتشا','بان كيك'];
+const MENU_CATS=['القهوة الساخنة','القهوة والشاي','فرابيه','موهيتو','سموذي','ميلك شيك','وافل','لاتيه بارد','بان كيك','ماتشا'];
 const legacyCats=()=>[...new Set(S.products.map(p=>p.cat).filter(c=>c&&!MENU_CATS.includes(c)))];
 const allCats=()=>[...MENU_CATS,...legacyCats()];
 const TABS={cash:'الكاشير',prod:'المنتجات',stock:'المخزون',shops:'آجل المحلات',exp:'المصروفات',acc:'الحسابات',users:'المستخدمون'};
