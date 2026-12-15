@@ -75,6 +75,15 @@ h2{margin:0 0 10px;font-size:1.1rem}
   nav{gap:4px}
   nav button{padding:9px 3px;font-size:.88rem}
 }
+.order-grid{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+.order-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.order-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.order-status{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff3cd;color:#745500;font-weight:800;font-size:.85rem}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.order-actions button{flex:1;min-width:110px}
+.order-items{padding:8px 0;border-bottom:1px solid var(--line)}
+.order-note{background:var(--bg);padding:8px 10px;border-radius:10px;margin-top:8px}
+@media(max-width:860px){.order-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -114,16 +123,16 @@ const hhmm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-d
 const MENU_CATS=['فرابيه','إسبريسو','موهيتو','قهوة','سموذي','ميلك شيك','لاتيه','وافل','ماتشا','بان كيك'];
 const legacyCats=()=>[...new Set(S.products.map(p=>p.cat).filter(c=>c&&!MENU_CATS.includes(c)))];
 const allCats=()=>[...MENU_CATS,...legacyCats()];
-const TABS={cash:'الكاشير',prod:'المنتجات',stock:'المخزون',shops:'آجل المحلات',exp:'المصروفات',acc:'الحسابات',users:'المستخدمون'};
+const TABS={cash:'الكاشير',online:'طلبات أونلاين',prod:'المنتجات',stock:'المخزون',shops:'آجل المحلات',exp:'المصروفات',acc:'الحسابات',users:'المستخدمون'};
 
 let me=null,tab='cash',cat='فرابيه',cart={},shop='',accDate=today(),noOwner=false,loginMsg='',settingUp=false,unsubs=[],productSearch='',discount=0,payment='cash';
-let S={products:[],invoices:[],expenses:[],ledger:[],users:[],stockItems:[],stockMoves:[]};
+let S={products:[],invoices:[],expenses:[],ledger:[],users:[],stockItems:[],stockMoves:[],onlineOrders:[]};
 const put=(c,o)=>fs.collection(c).doc(o.id).set(o).catch(e=>alert('تعذر الحفظ: '+e.code));
 const del=(c,id)=>fs.collection(c).doc(id).delete().catch(e=>alert('تعذر الحذف: '+e.code));
 const isOwner=()=>me&&me.role==='owner';
 const PERMS={cash:'الكاشير',shops:'آجل المحلات',prod:'المنتجات',stock:'المخزون',exp:'المصروفات',acc:'الحسابات'};
 const DEFAULT_PERMS=['cash','shops'];
-const can=k=>!!me&&(isOwner()||Array.isArray(me.permissions)&&me.permissions.includes(k));
+const can=k=>!!me&&(isOwner()||(Array.isArray(me.permissions)&&(k==='online'?me.permissions.includes('cash'):me.permissions.includes(k))));
 const need=k=>{if(!can(k)){alert('ليس لديك صلاحية لاستخدام هذا القسم');return false}return true};
 const shopNames=()=>[...new Set(S.ledger.map(l=>l.shop))];
 const bal=n=>sum(S.ledger.filter(l=>l.shop===n),l=>l.type==='order'?l.amount:-l.amount);
@@ -131,7 +140,7 @@ const bal=n=>sum(S.ledger.filter(l=>l.shop===n),l=>l.type==='order'?l.amount:-l.
 /* ===== الدخول والصلاحيات ===== */
 auth.onAuthStateChanged(u=>{if(!settingUp)resolve(u)});
 async function resolve(u){
-  unsubs.forEach(f=>f());unsubs=[];S={products:[],invoices:[],expenses:[],ledger:[],users:[],stockItems:[],stockMoves:[]};me=null;
+  unsubs.forEach(f=>f());unsubs=[];S={products:[],invoices:[],expenses:[],ledger:[],users:[],stockItems:[],stockMoves:[],onlineOrders:[]};me=null;
   if(!u){R();fs.doc('config/app').get().then(d=>{noOwner=!d.exists;R()}).catch(()=>{});return}
   try{
     const cfg=await fs.doc('config/app').get();
@@ -143,6 +152,7 @@ async function resolve(u){
   if(me.role){
     const subs=[];
     if(can('cash')||can('prod'))subs.push('products');
+    if(can('online'))subs.push('onlineOrders');
     if(can('shops')||can('cash'))subs.push('ledger');
     if(can('acc'))subs.push('invoices','expenses');
     if(can('exp'))subs.push('expenses');
@@ -179,7 +189,7 @@ function vLogin(){
 function vNoRole(){return `<div class="box login"><h2>الحساب غير مفعّل</h2><p>اطلب من المالك إضافة حسابك، أو تأكد من الاتصال بالإنترنت لأول دخول.</p></div>`}
 
 /* ===== العرض ===== */
-const VIEWS={cash:vCash,prod:vProd,stock:vStock,shops:vShops,exp:vExp,acc:vAcc,users:vUsers};
+const VIEWS={cash:vCash,online:vOnlineOrders,prod:vProd,stock:vStock,shops:vShops,exp:vExp,acc:vAcc,users:vUsers};
 function R(){
   const tabs=!me||!me.role?[]:Object.keys(TABS).filter(k=>can(k));
   $('#nav').innerHTML=tabs.map(t=>`<button class="${t===tab?'on':''}" onclick="tab='${t}';R()">${TABS[t]}</button>`).join('');
@@ -231,6 +241,44 @@ async function saveInv(){
     cart={};shop='';discount=0;payment='cash';productSearch='';R();
     alert('تم حفظ الفاتورة رقم '+inv.receiptNo+' بنجاح');
   }catch(e){alert('لم يتم حفظ الفاتورة. السلة ما زالت موجودة. الخطأ: '+e.code)}
+}
+
+/* ===== الطلبات الأونلاين ===== */
+function onlineStatus(s){return ({new:'طلب جديد',accepted:'تم القبول',preparing:'جاري التحضير',ready:'جاهز للاستلام',delivered:'تم التسليم',rejected:'مرفوض'})[s]||s||'غير محدد'}
+function vOnlineOrders(){
+  if(!need('online'))return '<div class="box">غير مصرح</div>';
+  const orders=S.onlineOrders.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const fresh=orders.filter(o=>o.status==='new').length;
+  return `<div class="stats"><div class="stat hi"><small>طلبات جديدة</small><b>${fresh}</b></div><div class="stat"><small>طلبات تحت التجهيز</small><b>${orders.filter(o=>['accepted','preparing'].includes(o.status)).length}</b></div><div class="stat"><small>جاهزة</small><b>${orders.filter(o=>o.status==='ready').length}</b></div></div>
+  <div class="row" style="justify-content:space-between;align-items:center"><h2>طلبات العملاء</h2><button class="btn alt" onclick="R()">تحديث العرض</button></div>
+  ${orders.map(o=>{const items=(o.items||[]).map(it=>{const p=S.products.find(x=>x.id===it.productId);const name=p?.name||it.name||'منتج';const price=Number(p?.price??it.price??0);return {...it,name,price,line:price*(+it.qty||0)}});const total=sum(items,x=>x.line);return `<section class="order-card"><div class="order-head"><div><b style="font-size:1.2rem">${esc(o.orderNo||('#'+o.id.slice(-6)))}</b><small style="display:block;color:var(--mut)">${new Date(o.createdAt||Date.now()).toLocaleString('ar-EG')}</small></div><span class="order-status">${onlineStatus(o.status)}</span></div>
+  <div class="two" style="margin-top:10px"><div><b>${esc(o.customerName||'عميل')}</b><small style="display:block">${esc(o.phone||'')}</small><small style="display:block">${o.orderType==='delivery'?'دليفري':'استلام من الكافيه'}</small>${o.address?`<small style="display:block">العنوان: ${esc(o.address)}</small>`:''}</div><div><b>تفاصيل الأصناف</b>${items.map(x=>`<div class="order-items">${esc(x.name)} × ${+x.qty||0} <b style="float:left">${fmt(x.line)} ج</b></div>`).join('')}<div class="total"><span>الإجمالي التقديري</span><strong style="font-size:1.5rem">${fmt(total)} ج</strong></div><small style="color:var(--mut)">الدفع عند الاستلام – السعر النهائي يراجعه الكاشير.</small></div></div>
+  ${o.notes?`<div class="order-note">ملاحظات: ${esc(o.notes)}</div>`:''}
+  <div class="order-actions">${o.status==='new'?`<button class="btn" onclick="setOnlineStatus('${o.id}','accepted')">قبول الطلب</button><button class="btn del" onclick="setOnlineStatus('${o.id}','rejected')">رفض</button>`:''}${o.status==='accepted'?`<button class="btn" onclick="setOnlineStatus('${o.id}','preparing')">بدء التحضير</button>`:''}${o.status==='preparing'?`<button class="btn" onclick="setOnlineStatus('${o.id}','ready')">الطلب جاهز</button>`:''}${o.status==='ready'?`<button class="btn" onclick="completeOnlineOrder('${o.id}')">تم التسليم وتسجيل الفاتورة</button>`:''}${o.status==='delivered'?`<small style="color:var(--mut)">تم تسجيل الفاتورة: ${esc(o.invoiceId||'')}</small>`:''}${o.status==='rejected'?`<small style="color:var(--bad)">تم رفض الطلب</small>`:''}</div></section>`}).join('')||'<div class="box empty">لا توجد طلبات أونلاين حتى الآن. الطلبات الجديدة ستظهر هنا تلقائياً.</div>'}`;
+}
+async function setOnlineStatus(id,status){
+  if(!need('online'))return;
+  const labels={accepted:'قبول الطلب؟',preparing:'بدء تجهيز الطلب؟',ready:'تأكيد أن الطلب جاهز؟',rejected:'رفض الطلب؟'};
+  if(!confirm(labels[status]||'تأكيد التغيير؟'))return;
+  try{await fs.collection('onlineOrders').doc(id).update({status,updatedAt:Date.now(),updatedBy:me.email});}
+  catch(e){alert('تعذر تحديث الطلب: '+e.code)}
+}
+async function completeOnlineOrder(id){
+  if(!need('online'))return;
+  if(!confirm('تأكيد تسليم الطلب وإنشاء فاتورة في الحسابات؟'))return;
+  const orderRef=fs.collection('onlineOrders').doc(id),invId='web_'+id,invRef=fs.collection('invoices').doc(invId),now=Date.now();
+  try{
+    await fs.runTransaction(async tx=>{
+      const os=await tx.get(orderRef);if(!os.exists)throw new Error('الطلب غير موجود');
+      const order=os.data();if(order.status==='delivered')return;if(order.status!=='ready')throw new Error('يجب أن يكون الطلب جاهزاً قبل التسليم');
+      const raw=Array.isArray(order.items)?order.items:[];if(!raw.length)throw new Error('الطلب لا يحتوي على أصناف');
+      const snaps=[];for(const item of raw){if(!item.productId||!(Number(item.qty)>0))throw new Error('بيانات صنف غير صحيحة');snaps.push(await tx.get(fs.collection('products').doc(item.productId)));}
+      const items=raw.map((item,i)=>{const snap=snaps[i];if(!snap.exists)throw new Error('أحد المنتجات لم يعد موجوداً');const p=snap.data();if(p.active===false)throw new Error('أحد المنتجات متوقف حالياً');return {n:p.name,p:Number(p.price)||0,q:Number(item.qty)};});
+      const subtotal=sum(items,x=>x.p*x.q);const inv={id:invId,receiptNo:order.orderNo||('WEB-'+id.slice(-6).toUpperCase()),date:today(),createdAt:now,items,subtotal,discount:0,total:subtotal,payment:'cash',shop:'',by:me.email,source:'online',onlineOrderId:id,customerName:order.customerName||'',phone:order.phone||'',orderType:order.orderType||'pickup'};
+      tx.set(invRef,inv);tx.update(orderRef,{status:'delivered',invoiceId:invId,deliveredAt:now,updatedAt:now});
+    });
+    alert('تم تسليم الطلب وتسجيل الفاتورة في الحسابات.');
+  }catch(e){alert('لم يتم إتمام التسليم: '+(e.message||e.code))}
 }
 
 /* ===== المنتجات ===== */
@@ -423,7 +471,7 @@ function importDB(f){if(!need('acc'))return;
     try{
       const d=JSON.parse(r.result);if(!Array.isArray(d.invoices))throw 0;
       if(!confirm('سيتم رفع بيانات الملف إلى السحابة (بدون حذف الموجود). متابعة؟'))return;
-      const all=[];['products','invoices','expenses','ledger','stockItems','stockMoves'].forEach(c=>(d[c]||[]).forEach(o=>{o.id=o.id||uid();all.push([c,o])}));
+      const all=[];['products','invoices','expenses','ledger','stockItems','stockMoves','onlineOrders'].forEach(c=>(d[c]||[]).forEach(o=>{o.id=o.id||uid();all.push([c,o])}));
       for(let i=0;i<all.length;i+=400){const b=fs.batch();all.slice(i,i+400).forEach(([c,o])=>b.set(fs.collection(c).doc(o.id),o,{merge:true}));await b.commit()}
       alert('تم رفع '+all.length+' سجل');
     }catch(e){alert('الملف غير صالح أو تعذر الرفع')}
